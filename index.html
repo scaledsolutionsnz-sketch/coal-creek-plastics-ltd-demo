@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coal Creek Plastics Ltd — Quality Plastic Products, Roxburgh</title>
+  <meta name="description" content="Coal Creek Plastics Ltd — custom plastic fabrication, agricultural components, water tanks, industrial containers and more. Based in Roxburgh, Central Otago, supplying trade and industry across New Zealand." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── CSS Variables ─── */
+    :root {
+      --primary: #0f1923;
+      --primary-mid: #162230;
+      --primary-light: #1e3045;
+      --accent: #0ea5e9;
+      --accent-dark: #0284c7;
+      --accent-glow: rgba(14, 165, 233, 0.18);
+      --off-white: #f0f4f8;
+      --text-light: #e2eaf3;
+      --text-muted: #8ba3bc;
+      --card-bg: #162230;
+      --border: rgba(14, 165, 233, 0.15);
+      --radius: 14px;
+      --radius-sm: 8px;
+      --shadow: 0 4px 24px rgba(0,0,0,0.35);
+      --shadow-hover: 0 8px 40px rgba(0,0,0,0.5);
+    }
+
+    /* ─── Reset & Base ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--primary);
+      color: var(--text-light);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3, h4 { font-family: 'Outfit', sans-serif; line-height: 1.15; }
+
+    /* ─── Utility ─── */
+    .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+    .accent { color: var(--accent); }
+    .tag {
+      display: inline-block;
+      background: var(--accent-glow);
+      color: var(--accent);
+      border: 1px solid var(--border);
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 50px;
+      margin-bottom: 18px;
+    }
+    .section-title {
+      font-size: clamp(2rem, 4vw, 2.9rem);
+      font-weight: 800;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+    .section-sub {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 560px;
+      line-height: 1.75;
+    }
+
+    /* ─── Scroll Animations ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+    .reveal-delay-6 { transition-delay: 0.6s; }
+
+    /* ─── Buttons ─── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 14px 30px;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      letter-spacing: 0.02em;
+    }
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-accent:hover {
+      background: var(--accent-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(14,165,233,0.4);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--accent);
+      border: 2px solid var(--accent);
+    }
+    .btn-outline:hover {
+      background: var(--accent);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 0;
+      z-index: 1000;
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+      background: rgba(15, 25, 35, 0.5);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid transparent;
+    }
+    nav.scrolled {
+      background: rgba(15, 25, 35, 0.97);
+      box-shadow: 0 2px 24px rgba(0,0,0,0.5);
+      border-bottom-color: var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      padding: 0 32px;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: #fff;
+      white-space: nowrap;
+    }
+    .nav-logo-icon {
+      width: 38px;
+      height: 38px;
+      background: var(--accent);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      color: #fff;
+      font-weight: 800;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: #fff; }
+    .nav-cta { margin-left: 16px; }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: #fff;
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 72px;
+      left: 0;
+      width: 100%;
+      background: var(--primary);
+      border-top: 1px solid var(--border);
+      padding: 24px 32px 32px;
+      z-index: 999;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--text-light);
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .mobile-menu .btn { margin-top: 8px; width: fit-content; }
+
+    /* ─── HERO ─── */
+    #hero {
+      position: relative;
+      height: 100vh;
+      min-height: 640px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=1600&q=80');
+      background-size: cover;
+      background-position: center;
+      z-index: 0;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(15,25,35,0.85) 0%, rgba(15,25,35,0.55) 60%, rgba(14,165,233,0.12) 100%);
+      z-index: 1;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 32px;
+      max-width: 800px;
+    }
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+      opacity: 0;
+      animation: fadeUp 0.7s ease 0.2s forwards;
+    }
+    .hero-eyebrow-line {
+      width: 40px;
+      height: 2px;
+      background: var(--accent);
+    }
+    .hero-eyebrow span {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .hero-h1 {
+      font-size: clamp(3rem, 6.5vw, 5.2rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: #fff;
+      margin-bottom: 22px;
+      opacity: 0;
+      animation: fadeUp 0.7s ease 0.35s forwards;
+    }
+    .hero-h1 em {
+      font-style: normal;
+      color: var(--accent);
+    }
+    .hero-sub {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: rgba(255,255,255,0.75);
+      max-width: 520px;
+      line-height: 1.7;
+      margin-bottom: 40px;
+      font-weight: 400;
+      opacity: 0;
+      animation: fadeUp 0.7s ease 0.5s forwards;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.7s ease 0.65s forwards;
+    }
+    .hero-scroll {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      animation: fadeIn 1s ease 1.2s forwards;
+    }
+    .hero-scroll span {
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+    }
+    .scroll-dot {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.4), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 1; }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* ─── STATS BAR ─── */
+    #stats {
+      background: var(--primary-mid);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 40px 0;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+    }
+    .stat-item {
+      text-align: center;
+      padding: 20px;
+      border-right: 1px solid var(--border);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-number {
+      font-family: 'Outfit', sans-serif;
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+    }
+
+    /* ─── ABOUT ─── */
+    #about {
+      padding: 110px 0;
+      background: var(--primary);
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .about-image-wrap {
+      position: relative;
+    }
+    .about-image-main {
+      width: 100%;
+      height: 480px;
+      object-fit: cover;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .about-badge {
+      position: absolute;
+      bottom: -24px;
+      right: -24px;
+      background: var(--accent);
+      color: #fff;
+      padding: 20px 24px;
+      border-radius: var(--radius);
+      text-align: center;
+      box-shadow: 0 8px 32px rgba(14,165,233,0.4);
+    }
+    .about-badge-number {
+      font-family: 'Outfit', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+    .about-badge-text {
+      font-size: 0.72rem;
+      font-weight: 500;
+      opacity: 0.9;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .about-text { }
+    .about-body {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      line-height: 1.8;
+      margin-bottom: 24px;
+    }
+    .about-features {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 32px;
+    }
+    .about-feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 16px 20px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      transition: border-color 0.2s;
+    }
+    .about-feature:hover { border-color: var(--accent); }
+    .about-feature-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--accent-glow);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .about-feature-text h4 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 3px;
+    }
+    .about-feature-text p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* ─── PRODUCTS ─── */
+    #products {
+      padding: 110px 0;
+      background: var(--primary-mid);
+      clip-path: polygon(0 0, 100% 40px, 100% 100%, 0 calc(100% - 40px));
+    }
+    .products-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+    .products-header .section-sub { margin: 0 auto; }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .product-card {
+      background: var(--primary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 28px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+      cursor: default;
+      position: relative;
+      overflow: hidden;
+    }
+    .product-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-hover);
+      border-color: rgba(14,165,233,0.35);
+    }
+    .product-card:hover::before { opacity: 1; }
+    .product-icon {
+      width: 52px;
+      height: 52px;
+      background: var(--accent-glow);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 20px;
+      border: 1px solid var(--border);
+    }
+    .product-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+    .product-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+    .product-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 18px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent);
+      transition: gap 0.2s;
+    }
+    .product-card:hover .product-link { gap: 10px; }
+
+    /* ─── GALLERY ─── */
+    #gallery {
+      padding: 110px 0;
+      background: var(--primary);
+    }
+    .gallery-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 48px;
+      gap: 24px;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      grid-template-rows: 340px;
+      gap: 16px;
+    }
+    .gallery-item {
+      border-radius: var(--radius);
+      overflow: hidden;
+      position: relative;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease, filter 0.3s ease;
+    }
+    .gallery-item:hover img {
+      transform: scale(1.05);
+      filter: brightness(0.8);
+    }
+    .gallery-item-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(15,25,35,0.7) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s;
+      display: flex;
+      align-items: flex-end;
+      padding: 20px;
+    }
+    .gallery-item:hover .gallery-item-overlay { opacity: 1; }
+    .gallery-item-label {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    /* ─── REVIEWS ─── */
+    #reviews {
+      padding: 110px 0;
+      background: var(--primary-mid);
+      clip-path: polygon(0 40px, 100% 0, 100% calc(100% - 40px), 0 100%);
+    }
+    .reviews-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+    .stars-display {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .stars { color: #f59e0b; font-size: 1.5rem; letter-spacing: 3px; }
+    .rating-number {
+      font-family: 'Outfit', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #fff;
+    }
+    .rating-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .review-card {
+      background: var(--primary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .review-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+    .review-stars { color: #f59e0b; font-size: 1rem; letter-spacing: 2px; margin-bottom: 16px; }
+    .review-text {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.75;
+      margin-bottom: 22px;
+      font-style: italic;
+    }
+    .review-text::before { content: '"'; }
+    .review-text::after { content: '"'; }
+    .reviewer {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .reviewer-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .reviewer-info h4 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 2px;
+    }
+    .reviewer-info span {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .google-badge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 40px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    .google-g {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #4285f4;
+    }
+
+    /* ─── CONTACT ─── */
+    #contact {
+      padding: 110px 0;
+      background: var(--primary);
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 80px;
+      align-items: start;
+    }
+    .contact-info { }
+    .contact-info .section-title { margin-bottom: 20px; }
+    .contact-info .section-sub { margin-bottom: 40px; }
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 20px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      transition: border-color 0.2s;
+    }
+    .contact-detail:hover { border-color: var(--accent); }
+    .contact-detail-icon {
+      width: 42px;
+      height: 42px;
+      background: var(--accent-glow);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .contact-detail-info h4 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 3px;
+    }
+    .contact-detail-info a,
+    .contact-detail-info p {
+      font-size: 0.95rem;
+      color: var(--text-light);
+      font-weight: 500;
+    }
+    .contact-detail-info a:hover { color: var(--accent); }
+    .contact-form-wrap {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 44px 40px;
+    }
+    .form-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+    .form-sub {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .form-group {
+      margin-bottom: 14px;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: var(--primary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 13px 16px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      color: var(--text-light);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: rgba(139,163,188,0.5);
+    }
+    .form-group select { color: var(--text-muted); cursor: pointer; }
+    .form-group select option { background: var(--primary); }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+    .form-group textarea { resize: vertical; min-height: 110px; }
+    .form-submit {
+      width: 100%;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      padding: 15px 28px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s;
+      letter-spacing: 0.02em;
+      margin-top: 6px;
+    }
+    .form-submit:hover {
+      background: var(--accent-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(14,165,233,0.4);
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--primary-mid);
+      border-top: 1px solid var(--border);
+      padding: 56px 0 32px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 60px;
+      margin-bottom: 48px;
+    }
+    .footer-brand p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.75;
+      margin-top: 14px;
+      max-width: 300px;
+    }
+    .footer-col h4 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul a {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+    .footer-col ul a:hover { color: var(--accent); }
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-bottom p {
+      font-size: 0.78rem;
+      color: rgba(139,163,188,0.5);
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1024px) {
+      .products-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-grid { grid-template-columns: 1fr; gap: 48px; }
+      .about-image-wrap { max-width: 560px; }
+      .about-badge { right: 0; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .stat-item:nth-child(2) { border-right: none; }
+    }
+    @media (max-width: 768px) {
+      nav .nav-links, nav .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .hero-content { padding: 0 24px; }
+      .about-grid { grid-template-columns: 1fr; }
+      .products-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
+      .gallery-grid .gallery-item { height: 240px; }
+      .gallery-grid .gallery-item:first-child { height: 280px; }
+      .reviews-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+      .contact-form-wrap { padding: 28px 22px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 36px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .form-row { grid-template-columns: 1fr; }
+      #products { clip-path: none; padding: 80px 0; }
+      #reviews { clip-path: none; padding: 80px 0; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-header { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 480px) {
+      .hero-h1 { font-size: 2.6rem; }
+      .section-title { font-size: 1.9rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── NAV ─── -->
+  <nav id="mainNav">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo">
+        <div class="nav-logo-icon">CC</div>
+        Coal Creek Plastics
+      </a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="#contact" class="btn btn-accent nav-cta">Request a Quote</a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about" onclick="closeMobile()">About</a>
+    <a href="#products" onclick="closeMobile()">Products</a>
+    <a href="#gallery" onclick="closeMobile()">Gallery</a>
+    <a href="#reviews" onclick="closeMobile()">Reviews</a>
+    <a href="#contact" onclick="closeMobile()">Contact</a>
+    <a href="#contact" class="btn btn-accent" onclick="closeMobile()">Request a Quote</a>
+  </div>
+
+  <!-- ─── HERO ─── -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content container">
+      <div class="hero-eyebrow">
+        <div class="hero-eyebrow-line"></div>
+        <span>Roxburgh, Central Otago — Est. in the Heart of NZ</span>
+      </div>
+      <h1 class="hero-h1">Coal Creek<br/><em>Plastics Ltd</em></h1>
+      <p class="hero-sub">Quality Plastic Products — Manufactured in Roxburgh for Agriculture, Construction &amp; Industry Across New Zealand.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-accent">Request a Quote</a>
+        <a href="#products" class="btn btn-outline">View Products</a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-dot"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ─── STATS ─── -->
+  <section id="stats">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item reveal">
+          <div class="stat-number">NZ</div>
+          <div class="stat-label">Wide Supply</div>
+        </div>
+        <div class="stat-item reveal reveal-delay-1">
+          <div class="stat-number">6+</div>
+          <div class="stat-label">Product Categories</div>
+        </div>
+        <div class="stat-item reveal reveal-delay-2">
+          <div class="stat-number">Trade</div>
+          <div class="stat-label">Industry Focus</div>
+        </div>
+        <div class="stat-item reveal reveal-delay-3">
+          <div class="stat-number">4.6★</div>
+          <div class="stat-label">Customer Rating</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── ABOUT ─── -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-image-wrap reveal">
+          <img
+            src="https://images.unsplash.com/photo-1565043666747-69f6646db940?w=900&q=80"
+            alt="Plastic manufacturing facility — Coal Creek Plastics Ltd Roxburgh"
+            class="about-image-main"
+          />
+          <div class="about-badge">
+            <div class="about-badge-number">Local</div>
+            <div class="about-badge-text">Roxburgh Made</div>
+          </div>
+        </div>
+        <div class="about-text">
+          <div class="tag">About Us</div>
+          <h2 class="section-title">Built on Kiwi Craftsmanship &amp; <span class="accent">Industrial Know-How</span></h2>
+          <p class="about-body">
+            Coal Creek Plastics has been producing quality plastic components for agricultural, construction, and industrial clients across New Zealand from our Roxburgh facility. Based in the heart of Central Otago, we understand the demands of working businesses — so we manufacture products built to last in the toughest conditions.
+          </p>
+          <p class="about-body">
+            Whether you need a single custom-cut sheet or a full run of agricultural fittings, our team is here to get the job done right. We supply trade businesses, farmers, contractors, and builders throughout the South Island and beyond — with fast turnaround and straight-talking service.
+          </p>
+          <div class="about-features">
+            <div class="about-feature reveal reveal-delay-1">
+              <div class="about-feature-icon">🏭</div>
+              <div class="about-feature-text">
+                <h4>Central Otago Manufacturer</h4>
+                <p>Made locally in Roxburgh — not imported, not resold. Manufactured on-site with hands-on quality control.</p>
+              </div>
+            </div>
+            <div class="about-feature reveal reveal-delay-2">
+              <div class="about-feature-icon">🚛</div>
+              <div class="about-feature-text">
+                <h4>NZ-Wide Supply</h4>
+                <p>We supply agricultural, construction, and industrial clients from Southland to Northland.</p>
+              </div>
+            </div>
+            <div class="about-feature reveal reveal-delay-3">
+              <div class="about-feature-icon">⚙️</div>
+              <div class="about-feature-text">
+                <h4>Custom Fabrication Available</h4>
+                <p>Got a specific requirement? We can cut, form, and fabricate to your exact specifications.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── PRODUCTS ─── -->
+  <section id="products">
+    <div class="container">
+      <div class="products-header">
+        <div class="tag">What We Make</div>
+        <h2 class="section-title reveal">Products &amp; Services</h2>
+        <p class="section-sub reveal reveal-delay-1">From custom-cut sheeting to agricultural tanks — we manufacture plastic products built for NZ's toughest conditions.</p>
+      </div>
+      <div class="products-grid">
+
+        <div class="product-card reveal reveal-delay-1">
+          <div class="product-icon">🔩</div>
+          <div class="product-title">Custom Plastic Fabrication</div>
+          <p class="product-desc">Bespoke plastic components machined and formed to your exact drawings or specifications. Ideal for one-offs, runs, or replacement parts that aren't available off the shelf.</p>
+          <a href="#contact" class="product-link">Get a Quote →</a>
+        </div>
+
+        <div class="product-card reveal reveal-delay-2">
+          <div class="product-icon">🌾</div>
+          <div class="product-title">Agricultural Components</div>
+          <p class="product-desc">Durable plastic parts for farm use — fittings, troughs, guards, and more. Built tough for outdoor and agricultural environments across NZ's South Island farms.</p>
+          <a href="#contact" class="product-link">Get a Quote →</a>
+        </div>
+
+        <div class="product-card reveal reveal-delay-3">
+          <div class="product-icon">🏗️</div>
+          <div class="product-title">Construction Products</div>
+          <p class="product-desc">Plastic construction components including formwork, liners, conduit fittings, and site accessories designed to meet the demands of NZ building and civil projects.</p>
+          <a href="#contact" class="product-link">Get a Quote →</a>
+        </div>
+
+        <div class="product-card reveal reveal-delay-1">
+          <div class="product-icon">💧</div>
+          <div class="product-title">Water Tanks &amp; Fittings</div>
+          <p class="product-desc">Heavy-duty water storage tanks and associated fittings for farms, rural properties, and construction sites. Manufactured to handle NZ weather and long-term outdoor use.</p>
+          <a href="#contact" class="product-link">Get a Quote →</a>
+        </div>
+
+        <div class="product-card reveal reveal-delay-2">
+          <div class="product-icon">📦</div>
+          <div class="product-title">Industrial Containers</div>
+          <p class="product-desc">Robust industrial-grade plastic containers for storage and transport across agriculture, food processing, manufacturing, and logistics industries throughout New Zealand.</p>
+          <a href="#contact" class="product-link">Get a Quote →</a>
+        </div>
+
+        <div class="product-card reveal reveal-delay-3">
+          <div class="product-icon">✂️</div>
+          <div class="product-title">Cut-to-Size Sheeting</div>
+          <p class="product-desc">Plastic sheet stock cut precisely to your dimensions — HDPE, polypropylene, acrylic, and more. Fast turnaround, accurate cuts, and competitive pricing for trade buyers.</p>
+          <a href="#contact" class="product-link">Get a Quote →</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── GALLERY ─── -->
+  <section id="gallery">
+    <div class="container">
+      <div class="gallery-header">
+        <div>
+          <div class="tag">Our Work</div>
+          <h2 class="section-title reveal">Made in Roxburgh,<br/><span class="accent">Built for the Industry</span></h2>
+        </div>
+        <p class="section-sub reveal reveal-delay-1">A look at the quality plastic products coming out of our Central Otago manufacturing facility.</p>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item reveal">
+          <img
+            src="https://images.unsplash.com/photo-1565043666747-69f6646db940?w=800&q=80"
+            alt="Industrial plastic manufacturing — Coal Creek Plastics"
+          />
+          <div class="gallery-item-overlay">
+            <span class="gallery-item-label">Manufacturing Facility</span>
+          </div>
+        </div>
+        <div class="gallery-item reveal reveal-delay-1">
+          <img
+            src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&q=80"
+            alt="Agricultural and construction supplies — Coal Creek Plastics"
+          />
+          <div class="gallery-item-overlay">
+            <span class="gallery-item-label">Construction Products</span>
+          </div>
+        </div>
+        <div class="gallery-item reveal reveal-delay-2">
+          <img
+            src="https://images.unsplash.com/photo-1587293852726-70cdb56c2866?w=800&q=80"
+            alt="Plastic components for industrial use — Coal Creek Plastics"
+          />
+          <div class="gallery-item-overlay">
+            <span class="gallery-item-label">Industrial Components</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── REVIEWS ─── -->
+  <section id="reviews">
+    <div class="container">
+      <div class="reviews-header">
+        <div class="tag">Customer Reviews</div>
+        <h2 class="section-title reveal">What Our Customers Say</h2>
+        <div class="stars-display reveal reveal-delay-1">
+          <div class="stars">★★★★★</div>
+          <div>
+            <div class="rating-number">4.6</div>
+            <div class="rating-label">Average Google Rating</div>
+          </div>
+        </div>
+      </div>
+      <div class="reviews-grid">
+
+        <div class="review-card reveal reveal-delay-1">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Ordered a run of custom water tank fittings for our sheep station and they were exactly right, first time. Fast delivery, good price, and Ange was brilliant to deal with. Wouldn't go anywhere else.</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar" style="background: #2563eb;">RB</div>
+            <div class="reviewer-info">
+              <h4>R. Baxter</h4>
+              <span>Sheep Farmer, Clutha District</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card reveal reveal-delay-2">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">We've been sourcing custom HDPE sheeting from Coal Creek Plastics for our construction jobs and the cut-to-size service is spot on every time. No fuss, no waste — exactly what we need on-site.</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar" style="background: #059669;">TM</div>
+            <div class="reviewer-info">
+              <h4>T. McDonald</h4>
+              <span>Civil Contractor, Central Otago</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card reveal reveal-delay-3">
+          <div class="review-stars">★★★★☆</div>
+          <p class="review-text">Good quality plastic containers for our processing shed, reasonably priced and arrived faster than expected. Team was helpful when I rang with questions about the right material grade. Will use again.</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar" style="background: #d97706;">KL</div>
+            <div class="reviewer-info">
+              <h4>K. Lorimer</h4>
+              <span>Food Processing, Cromwell</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="google-badge reveal">
+        <div class="google-g">G</div>
+        <span>Reviews from Google Business Profile</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CONTACT ─── -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info reveal">
+          <div class="tag">Get In Touch</div>
+          <h2 class="section-title">Request a Quote or<br/><span class="accent">Ask a Question</span></h2>
+          <p class="section-sub">Whether you know exactly what you need or want to talk through your options — we're here to help. Fill out the form or give us a call.</p>
+          <div class="contact-details" style="margin-top:36px;">
+            <div class="contact-detail">
+              <div class="contact-detail-icon">📞</div>
+              <div class="contact-detail-info">
+                <h4>Phone</h4>
+                <a href="tel:0274385499">027 438 5499</a>
+              </div>
+            </div>
+            <div class="contact-detail">
+              <div class="contact-detail-icon">✉️</div>
+              <div class="contact-detail-info">
+                <h4>Email</h4>
+                <a href="mailto:info@ccplastics.co.nz">info@ccplastics.co.nz</a>
+              </div>
+            </div>
+            <div class="contact-detail">
+              <div class="contact-detail-icon">📍</div>
+              <div class="contact-detail-info">
+                <h4>Location</h4>
+                <p>Roxburgh, Central Otago, New Zealand</p>
+              </div>
+            </div>
+            <div class="contact-detail">
+              <div class="contact-detail-icon">🕐</div>
+              <div class="contact-detail-info">
+                <h4>Trade Enquiries</h4>
+                <p>Welcome for agricultural, construction &amp; industrial supply</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form-wrap reveal reveal-delay-2">
+          <div class="form-title">Request a Quote</div>
+          <div class="form-sub">We'll get back to you within 1 business day.</div>
+          <form action="https://api.staticforms.xyz/submit" method="post">
+            <input type="hidden" name="apiKey" value="sf_768da8d33927e7f4f241d0a6" />
+            <div class="form-row">
+              <div class="form-group">
+                <input type="text" name="firstName" placeholder="First Name" required />
+              </div>
+              <div class="form-group">
+                <input type="text" name="lastName" placeholder="Last Name" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <input type="email" name="email" placeholder="Email Address" required />
+            </div>
+            <div class="form-group">
+              <input type="tel" name="phone" placeholder="Phone Number" />
+            </div>
+            <div class="form-group">
+              <input type="text" name="company" placeholder="Company / Business Name" />
+            </div>
+            <div class="form-group">
+              <select name="product" required>
+                <option value="" disabled selected>Product Interest</option>
+                <option>Custom Fabrication</option>
+                <option>Agricultural Components</option>
+                <option>Construction Products</option>
+                <option>Water Tanks / Fittings</option>
+                <option>Industrial Containers</option>
+                <option>Cut-to-Size Sheeting</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <textarea name="message" placeholder="Describe your requirements — product type, quantity, dimensions, or any other details…" required></textarea>
+            </div>
+            <button type="submit" class="form-submit">Request a Quote →</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─── -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="nav-logo" style="margin-bottom:0;">
+            <div class="nav-logo-icon">CC</div>
+            Coal Creek Plastics Ltd
+          </div>
+          <p>Quality plastic products manufactured in Roxburgh, Central Otago — supplying agriculture, construction, and industry across New Zealand.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Products</h4>
+          <ul>
+            <li><a href="#products">Custom Fabrication</a></li>
+            <li><a href="#products">Agricultural Components</a></li>
+            <li><a href="#products">Construction Products</a></li>
+            <li><a href="#products">Water Tanks &amp; Fittings</a></li>
+            <li><a href="#products">Industrial Containers</a></li>
+            <li><a href="#products">Cut-to-Size Sheeting</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="tel:0274385499">027 438 5499</a></li>
+            <li><a href="mailto:info@ccplastics.co.nz">info@ccplastics.co.nz</a></li>
+            <li><a href="#contact">Request a Quote</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Coal Creek Plastics Ltd. All rights reserved. Roxburgh, Central Otago, NZ.</p>
+        <p>Built by <a href="https://scaleds.co.nz" style="color: var(--accent);">Scaled Solutions</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ─── SCRIPTS ─── -->
+  <script>
+    // Nav scroll effect
+    const nav = document.getElementById('mainNav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Hamburger menu
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburger.addEventListener('click', () => {
+      mobileMenu.classList.toggle('open');
+    });
+    function closeMobile() {
+      mobileMenu.classList.remove('open');
+    }
+
+    // IntersectionObserver scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
