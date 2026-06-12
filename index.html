@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coal Creek Plastics Ltd | Plastic Manufacturing, Roxburgh</title>
+    <meta property="og:title" content="Coal Creek Plastics Ltd | Plastic Manufacturing, Roxburgh">
+    <meta property="og:description" content="Premium plastic manufacturing and molding solutions for Southland">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1565043666747-69f6646db940?w=1200&h=630&fit=crop">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --accent: #f97316;
+            --dark: #1a1a1a;
+            --charcoal: #2d2d2d;
+            --bone: #f5f5f5;
+            --text: #333;
+            --light-text: #666;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            background: white;
+        }
+
+        h1, h2, h3, h4 { font-family: 'Space Mono', monospace; font-weight: 700; }
+
+        /* NAV */
+        nav {
+            position: sticky;
+            top: 0;
+            background: var(--dark);
+            color: white;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        nav .logo {
+            font-family: 'Space Mono', monospace;
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        nav .logo .accent { color: var(--accent); }
+
+        nav .links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            list-style: none;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover { color: var(--accent); }
+
+        .cta-btn {
+            background: var(--accent);
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border-radius: 0;
+            border: none;
+            cursor: pointer;
+            font-family: 'Space Mono', monospace;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+
+        .cta-btn:hover {
+            background: #ea580c;
+            transform: translateY(-2px);
+        }
+
+        /* HERO */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--dark);
+            overflow: hidden;
+        }
+
+        .hero-slides {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .hero-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-slide.active { opacity: 1; }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(26, 26, 26, 0.55);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: white;
+            max-width: 700px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-eyebrow {
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            color: var(--accent);
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            font-family: 'Space Mono', monospace;
+            font-weight: 700;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            margin-bottom: 1.5rem;
+            letter-spacing: 1px;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .hero-buttons a {
+            padding: 1rem 2.5rem;
+            background: var(--accent);
+            color: white;
+            text-decoration: none;
+            font-family: 'Space Mono', monospace;
+            font-weight: 700;
+            transition: all 0.3s;
+        }
+
+        .hero-buttons a:hover {
+            background: #ea580c;
+            transform: translateY(-3px);
+        }
+
+        /* TRUST STRIP */
+        .trust-strip {
+            background: var(--charcoal);
+            color: white;
+            padding: 4rem 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            text-align: center;
+        }
+
+        .trust-item h3 {
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .trust-item p {
+            font-size: 0.95rem;
+            color: #ccc;
+        }
+
+        /* SERVICES */
+        .services {
+            background: white;
+            padding: 5rem 2rem;
+        }
+
+        .services h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            letter-spacing: 1px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            border: 2px solid var(--accent);
+            padding: 2rem;
+            background: var(--bone);
+            transition: all 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(249, 115, 22, 0.2);
+        }
+
+        .service-card h3 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .service-card p {
+            color: var(--light-text);
+            font-size: 0.95rem;
+        }
+
+        /* ABOUT */
+        .about {
+            background: var(--bone);
+            padding: 5rem 2rem;
+        }
+
+        .about-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-image {
+            position: relative;
+            height: 400px;
+            background: url('https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=600&h=600&fit=crop') center / cover;
+            border: 8px solid var(--accent);
+        }
+
+        .about-image::after {
+            content: '';
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: var(--accent);
+        }
+
+        .about-content h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+        }
+
+        .about-eyebrow {
+            color: var(--accent);
+            font-family: 'Space Mono', monospace;
+            text-transform: uppercase;
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+        }
+
+        .about-content p {
+            margin-bottom: 1.5rem;
+            color: var(--light-text);
+            line-height: 1.8;
+        }
+
+        .about-checklist {
+            list-style: none;
+            margin-top: 2rem;
+        }
+
+        .about-checklist li {
+            padding: 0.8rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--text);
+        }
+
+        .about-checklist li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        @media (max-width: 768px) {
+            .about-container { grid-template-columns: 1fr; }
+        }
+
+        /* TEAM */
+        .team {
+            background: white;
+            padding: 5rem 2rem;
+        }
+
+        .team h2 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+        }
+
+        .team-badge {
+            text-align: center;
+            color: var(--accent);
+            font-family: 'Space Mono', monospace;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 2rem;
+            font-weight: 700;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .team-card {
+            text-align: center;
+        }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
+            background: var(--dark);
+            border: 4px solid var(--accent);
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Space Mono', monospace;
+            color: var(--accent);
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .team-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+
+        .team-card p {
+            font-size: 0.9rem;
+            color: var(--light-text);
+        }
+
+        /* REVIEWS */
+        .reviews {
+            background: var(--bone);
+            padding: 5rem 2rem;
+        }
+
+        .reviews h2 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+        }
+
+        .reviews-badge {
+            text-align: center;
+            color: var(--accent);
+            font-family: 'Space Mono', monospace;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 2rem;
+            font-weight: 700;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .review-card {
+            background: white;
+            padding: 2rem;
+            border-left: 4px solid var(--accent);
+        }
+
+        .stars {
+            color: var(--accent);
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .review-card p {
+            color: var(--text);
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .review-author {
+            font-family: 'Space Mono', monospace;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--text);
+        }
+
+        /* REVIEW FUNNEL */
+        .review-funnel {
+            background: var(--charcoal);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .review-funnel h3 {
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .review-funnel-stars {
+            font-size: 2rem;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+        }
+
+        .review-funnel a {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 0.8rem 2rem;
+            background: var(--accent);
+            color: white;
+            text-decoration: none;
+            font-family: 'Space Mono', monospace;
+            font-weight: 700;
+            transition: all 0.3s;
+        }
+
+        .review-funnel a:hover {
+            background: #ea580c;
+        }
+
+        /* CONTACT */
+        .contact {
+            background: white;
+            padding: 5rem 2rem;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .contact-info h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            letter-spacing: 1px;
+        }
+
+        .contact-item {
+            margin-bottom: 2rem;
+        }
+
+        .contact-item h3 {
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .contact-item p {
+            color: var(--text);
+        }
+
+        .contact-item a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .contact-item a:hover {
+            text-decoration: underline;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .contact-form label {
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.9rem;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            border: 2px solid #ddd;
+            font-family: 'Poppins', sans-serif;
+            transition: border 0.3s;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .contact-form textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .contact-form button {
+            padding: 1rem 2rem;
+            background: var(--accent);
+            color: white;
+            border: none;
+            font-family: 'Space Mono', monospace;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .contact-form button:hover {
+            background: #ea580c;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .contact-container { grid-template-columns: 1fr; }
+            nav .links { display: none; }
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 4px solid var(--accent);
+        }
+
+        footer .links {
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        footer a {
+            color: white;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        footer a:hover { color: var(--accent); }
+
+        footer p {
+            font-size: 0.85rem;
+            color: #999;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .hero-slide { transition: none; }
+            .hero-content { animation: none; }
+            * { animation-duration: 0.01ms !important; }
+        }
+    </style>
+</head>
+<body>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- NAV -->
+    <nav>
+        <div class="logo">COAL <span class="accent">CREEK</span></div>
+        <ul class="links">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="tel:+64274385499" class="cta-btn">Call Now</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-slides" id="heroSlides">
+            <div class="hero-slide active" style="background-image: url('https://images.unsplash.com/photo-1565043666747-69f6646db940?w=1800&h=1200&fit=crop');"></div>
+            <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=1800&h=1200&fit=crop');"></div>
+            <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=1800&h=1200&fit=crop');"></div>
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-eyebrow">Plastics Manufacturing</div>
+            <h1>Premium Plastic Solutions for Southland</h1>
+            <p>Custom molding, injection, and thermoforming for industrial applications</p>
+            <div class="hero-buttons">
+                <a href="tel:+64274385499">Call +64 27 438 5499</a>
+                <a href="#contact">Get a Quote</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRUST STRIP -->
+    <section class="trust-strip">
+        <div class="trust-item">
+            <h3>On-Time Delivery</h3>
+            <p>Reliable turnaround on all orders, every time</p>
+        </div>
+        <div class="trust-item">
+            <h3>Quality Guarantee</h3>
+            <p>Precision molding with tight tolerances</p>
+        </div>
+        <div class="trust-item">
+            <h3>Clear Specifications</h3>
+            <p>Technical support and detailed documentation</p>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="services" id="services">
+        <h2>Our Services</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>Injection Molding</h3>
+                <p>High-volume custom parts with precision tooling and quality control</p>
+            </div>
+            <div class="service-card">
+                <h3>Thermoforming</h3>
+                <p>Large-scale plastic sheet forming for industrial containers and panels</p>
+            </div>
+            <div class="service-card">
+                <h3>Custom Extrusions</h3>
+                <p>Profile extrusions in standard and custom dimensions</p>
+            </div>
+            <div class="service-card">
+                <h3>Prototype Development</h3>
+                <p>From concept to production-ready samples with CAD support</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+        <div class="about-container">
+            <div class="about-image"></div>
+            <div class="about-content">
+                <div class="about-eyebrow">About Us</div>
+                <h2>Trusted Plastic Manufacturing Since</h2>
+                <p>Coal Creek Plastics is a locally owned manufacturer serving industries across Southland and beyond. We specialize in custom plastic solutions tailored to your exact specifications.</p>
+                <p>With modern equipment and experienced staff, we deliver quality products on time, every time.</p>
+                <ul class="about-checklist">
+                    <li>Locally owned and operated in Roxburgh</li>
+                    <li>Clear quotes and transparent pricing</li>
+                    <li>Workmanship guaranteed</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- TEAM -->
+    <section class="team">
+        <h2>Meet the Crew</h2>
+        <div class="team-badge">Example Team</div>
+        <div class="team-grid">
+            <div class="team-card">
+                <div class="avatar">AN</div>
+                <h3>Owner / Operator</h3>
+                <p>Leads production planning and client relationships</p>
+            </div>
+            <div class="team-card">
+                <div class="avatar">RJ</div>
+                <h3>Production Lead</h3>
+                <p>Ensures quality and schedule compliance on all jobs</p>
+            </div>
+            <div class="team-card">
+                <div class="avatar">MK</div>
+                <h3>Technical Support</h3>
+                <p>Handles specifications, CAD, and client technical needs</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section class="reviews">
+        <h2>What Our Clients Say</h2>
+        <div class="reviews-badge">Example Reviews</div>
+        <div class="reviews-grid">
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p>"Delivered on time with zero defects. They really understand our production needs."</p>
+                <div class="review-author">Chris M, Hamilton</div>
+            </div>
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p>"Fast turnaround on quotes, quality tooling, and honest communication throughout."</p>
+                <div class="review-author">Sarah L, Dunedin</div>
+            </div>
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p>"The technical team helped refine our design before production. Highly responsive."</p>
+                <div class="review-author">Mike T, Christchurch</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REVIEW FUNNEL -->
+    <section class="review-funnel">
+        <h3>Happy with our work?</h3>
+        <p>Leave us a review</p>
+        <div class="review-funnel-stars">★ ★ ★</div>
+        <a href="review.html">Share Your Experience</a>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+        <div class="contact-container">
+            <div class="contact-info">
+                <h2>Get in Touch</h2>
+                <div class="contact-item">
+                    <h3>Phone</h3>
+                    <p><a href="tel:+64274385499">+64 27 438 5499</a></p>
+                </div>
+                <div class="contact-item">
+                    <h3>Location</h3>
+                    <p>Roxburgh, Southland</p>
+                </div>
+                <div class="contact-item">
+                    <h3>Business Type</h3>
+                    <p>Plastic Manufacturing & Molding</p>
+                </div>
+            </div>
+            <form class="contact-form" action="https://formsubmit.co/contact@coalcreekplastics.co.nz" method="POST">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" required>
+
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="phone">Phone</label>
+                <input type="tel" id="phone" name="phone">
+
+                <label for="job">Tell us about your project</label>
+                <textarea id="job" name="message" required></textarea>
+
+                <input type="hidden" name="_subject" value="New Inquiry - Coal Creek Plastics">
+                <input type="hidden" name="_captcha" value="false">
+
+                <button type="submit">Get a Quote</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <ul class="links">
+            <li><a href="terms.html">Terms</a></li>
+            <li><a href="privacy.html">Privacy</a></li>
+            <li><a href="review.html">Leave a Review</a></li>
+        </ul>
+        <p>&copy; 2026 Coal Creek Plastics Ltd, Roxburgh. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Rolling hero images
+        const slides = document.querySelectorAll('.hero-slide');
+        let currentSlide = 0;
+
+        function showSlide(n) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[n].classList.add('active');
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        }
+
+        // Auto-rotate every 6 seconds, pause on prefers-reduced-motion
+        if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+            setInterval(nextSlide, 6000);
+        }
+    </script>
+</body>
+</html>
